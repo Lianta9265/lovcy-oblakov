@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ловцы облаков • Местоимения — 3.3</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ловцы облаков • Местоимения">
+<meta property="og:description" content="Восемь разрядов местоимений и местоимённых наречий. Лови нужные облачка, регулируй скорость и повторяй ошибки!">
+<meta property="og:url" content="https://lianta9265.github.io/lovcy-oblakov/">
+<meta property="og:image" content="https://lianta9265.github.io/lovcy-oblakov/cover.jpg">
+<meta property="og:image:alt" content="Ловцы облаков — интерактивный тренажёр">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+:root{--ink:#2d2544;--muted:#61597a;--teal:#148c87;--plum:#553867;--amber:#f5c566;--paper:#fffdf7;--green:#4b8a75}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f6f1ea;color:var(--ink)}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:16px;padding:12px 16px;font-weight:800;background:#fff9ee;color:var(--ink);box-shadow:0 4px 0 #ddd4ce;transition:transform .14s, filter .14s}
+button:hover{filter:brightness(1.02)}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #ddd4ce}
+button.primary{background:var(--teal);color:#fff;box-shadow:0 4px 0 #0f6663}
+button.gold{background:var(--amber);box-shadow:0 4px 0 #cd963d}
+button.soft{background:#efe7f4;box-shadow:0 4px 0 #d8c9e4}
+button.small{padding:8px 12px;font-size:.92rem}
+button:disabled{cursor:default;opacity:.55}
+input[type=range]{width:180px}
+.wrap{max-width:1260px;margin:0 auto;padding:18px 22px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.03em}
+.logo{width:44px;height:34px;position:relative;display:grid;place-items:center;background:#27a4a0;border-radius:999px;color:#fff;font-size:22px;box-shadow:inset 0 -5px 0 #17827e}
+.logo::before{content:'';position:absolute;left:8px;top:-7px;width:20px;height:18px;border-radius:50%;background:#27a4a0;z-index:-1}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.view[hidden], [hidden]{display:none !important}
+.hero{position:relative;overflow:hidden;border-radius:34px;padding:44px;display:grid;grid-template-columns:1.06fr .94fr;gap:20px;align-items:center;min-height:560px;background:linear-gradient(155deg,#c8ebe9,#92d1da 56%,#f8e0b4);box-shadow:0 10px 32px #3f375712;isolation:isolate}
+.hero::after{content:'';position:absolute;left:-10%;right:-10%;bottom:-25%;height:44%;background:#7dae8d;border-radius:50% 50% 0 0;box-shadow:0 -18px 0 #a7cc9d;z-index:-1}
+.eyebrow{font-size:.8rem;letter-spacing:.14em;font-weight:900;color:#255e63;text-transform:uppercase}
+.hero h1{margin:14px 0 14px;font-size:clamp(40px,5.9vw,84px);line-height:.96;letter-spacing:-.055em;color:#39284d}
+.hero h2{margin:0 0 14px;font-size:clamp(20px,2.7vw,31px);color:#1d7677}
+.hero p{max-width:580px;font-size:18px;line-height:1.54;margin:0 0 14px}
+.hero ul{margin:0 0 18px;padding-left:20px;line-height:1.5}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.art{position:relative;height:350px;min-width:0}
+.hero-cloud{position:absolute;display:grid;place-items:center;width:clamp(150px,18vw,238px);height:94px;border-radius:999px;background:linear-gradient(#fffef9,#e6f4f5);box-shadow:0 13px 0 #74adb94d,inset 0 -8px 0 #c7e3e8;font-weight:900;color:#4d3d61;font-size:clamp(24px,3.5vw,42px);letter-spacing:-.03em;animation:float 5.2s ease-in-out infinite;isolation:isolate}
+.hero-cloud::before,.hero-cloud::after,.cloud::before,.cloud::after{content:'';position:absolute;border-radius:50%;background:inherit;z-index:-1}
+.hero-cloud::before{width:48%;height:110%;top:-38%;left:12%}
+.hero-cloud::after{width:36%;height:90%;top:-24%;right:12%}
+.hc1{top:52px;left:3%;transform:rotate(-7deg)}
+.hc2{top:170px;right:0;animation-delay:-1.6s;color:#287b7a}
+.hc3{top:265px;left:4%;animation-delay:-3.1s;font-size:28px;color:#9d5c39}
+.spark{position:absolute;color:#ffd86e;font-size:54px;text-shadow:0 2px #df9f42;animation:float 3s infinite}
+.s1{top:12px;right:8%}.s2{top:128px;left:4%;font-size:34px}.s3{bottom:8px;right:22%;font-size:30px}
+.sun{position:absolute;right:12%;top:8%;width:114px;height:114px;border-radius:50%;background:#ffe39f;box-shadow:0 0 0 16px #fff3bd66,0 0 0 32px #fff3bd33;z-index:-1}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.home-note{margin:14px 4px 0;color:var(--muted);font-size:14px;line-height:1.5}
+.mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.mode-card{background:#fffaf2;border:1px solid #e8ddd4;border-radius:22px;padding:16px 16px 14px;box-shadow:0 4px 18px #43374d0d;display:grid;gap:9px}
+.mode-head{display:flex;align-items:center;gap:10px}
+.badge{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 -2px 0 #00000022;flex:0 0 auto}
+.mode-card h3{margin:0;font-size:20px;line-height:1.1}
+.mode-card p{margin:0;color:var(--muted);font-size:14px;line-height:1.42;min-height:38px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:#4f4664;font-weight:700}
+.meta .done{color:#17826d}
+.menu-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.game-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.game-head h1{margin:0;font-size:clamp(24px,3.5vw,38px);letter-spacing:-.03em}
+.game-head p{margin:6px 0 0;color:var(--muted);font-size:15px;line-height:1.45}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.pill{background:#fffaf1;border:1px solid #e4d7d2;padding:10px 12px;border-radius:14px;font-size:14px;color:#524969;font-weight:700;display:flex;align-items:center;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}
+.stat{background:#fffaf1;border:1px solid #e3dcd3;border-radius:16px;padding:10px 14px}
+.stat span{display:block;font-size:12px;color:var(--muted);font-weight:800}
+.stat b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat.good b{color:#0d817d}.stat.bad b{color:#b45059}
+.progress{height:10px;border-radius:99px;background:#dedadf;overflow:hidden;margin-bottom:12px}
+.progress > div{height:100%;width:0;background:linear-gradient(90deg,#118e8c,#43b8a8,#ebbe64);transition:width .35s}
+.sky{height:clamp(500px,67vh,710px);min-height:500px;position:relative;overflow:hidden;border-radius:28px;border:1px solid #80b7c1;background:linear-gradient(#71bbcd 0%,#a2d7df 54%,#e8e9ca 100%);box-shadow:inset 0 0 30px #ffffff3b;isolation:isolate}
+.sky::before{content:'';position:absolute;left:6%;top:5%;width:96px;height:96px;border-radius:50%;background:#fff0b8;box-shadow:0 0 0 12px #fff1b440,0 0 0 26px #fff1b425;z-index:-1}
+.hills{position:absolute;left:0;right:0;bottom:0;height:48px;pointer-events:none;z-index:0;overflow:hidden}
+.hills::before,.hills::after{content:'';position:absolute;width:75%;height:120px;border-radius:50%;bottom:-88px;background:#72a28a;left:-10%}
+.hills::after{left:auto;right:-13%;background:#4d907c;bottom:-96px}
+.sky-label{position:absolute;left:16px;top:12px;font-size:12px;font-weight:900;color:#355f6d;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.clouds{position:absolute;inset:40px 18px 42px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));align-items:center;justify-items:center;gap:0 5%}
+.cloud-slot{width:100%;height:100%;display:grid;place-items:center;position:relative;min-width:0}
+.cloud{position:relative;isolation:isolate;width:min(78%,300px);min-width:0;min-height:54px;padding:10px 14px;border-radius:999px;background:linear-gradient(180deg,#fffffb 0%,#f1f8f7 64%,#deedf1 100%);color:#392f50;font-weight:900;font-size:clamp(18px,2.8vw,30px);line-height:1;white-space:nowrap;box-shadow:0 7px 0 #438b9a44,inset 0 -6px 0 #cfdee8;letter-spacing:-.025em;touch-action:manipulation;z-index:1}
+.cloud::before{width:44%;height:108%;left:12%;top:-34%}.cloud::after{width:36%;height:93%;right:11%;top:-23%}
+.cloud.long{font-size:clamp(13px,2.1vw,23px)}
+.cloud.wrong{background:linear-gradient(#e3e4f0,#b7bedb);color:#685174;box-shadow:inset 0 -5px #929cbe;animation:cryfall .95s ease-in forwards!important;z-index:9}
+.cloud.wrong::before,.cloud.wrong::after{background:linear-gradient(#e3e4f0,#c6cce2)}
+.cloud.gone{visibility:hidden;pointer-events:none}
+.cloud.paused{animation-play-state:paused}
+.cloud.missed{outline:3px solid #f6bb60;animation:none;color:#724d1a}
+@keyframes cryfall{0%{translate:0 0;rotate:0}18%{translate:0 3px;rotate:-5deg}38%{translate:0 5px;rotate:5deg}100%{translate:0 var(--fall,480px);rotate:8deg;opacity:.12}}
+.face{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-size:15px;line-height:1;letter-spacing:5px;color:#665c83}
+.effects{position:absolute;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.particle{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c);animation:burst .92s ease-out forwards}
+.particle.star{border-radius:2px;rotate:45deg}.ring{position:absolute;width:16px;height:16px;border:3px solid #fff4aa;border-radius:50%;animation:ring .7s ease-out forwards}
+.drop{position:absolute;width:9px;height:15px;border-radius:65% 65% 65% 65%;background:linear-gradient(#e5faff,#418dc8);animation:rain .85s linear forwards;box-shadow:0 1px 2px #3766a055}
+.splash{position:absolute;width:18px;height:5px;border-radius:50%;background:#d0f4fd;animation:splash .5s ease-out forwards}
+.pop-text{position:absolute;transform:translate(-50%,-50%);font-weight:900;font-size:21px;text-shadow:0 2px 0 #fff8;animation:poptext .8s ease-out forwards;white-space:nowrap;color:#106f65}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.1);opacity:0}}@keyframes ring{to{transform:translate(-50%,-50%) scale(8);opacity:0}}@keyframes rain{to{transform:translate(var(--dx),var(--dy));opacity:.1}}@keyframes splash{to{transform:scale(4,.4);opacity:0}}@keyframes poptext{to{transform:translate(-50%,-125%);opacity:0}}
+.feedback{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;margin-top:10px;flex-wrap:wrap}
+.message{font-size:16px;font-weight:800;line-height:1.35;color:#534965}.message.ok{color:#087c77}.message.err{color:#b34f57}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.overlay{position:absolute;inset:0;background:#3d315c8c;z-index:30;display:grid;place-items:center;padding:18px}
+.dialog{background:#fffaf2;border-radius:24px;padding:25px;max-width:520px;width:100%;text-align:center;box-shadow:0 12px 40px #40315045}
+.dialog h2{margin:0 0 10px;font-size:28px}.dialog p{line-height:1.5}.dialog .tools{justify-content:center}
+.result{max-width:880px;margin:25px auto;background:#fffaf1;border-radius:28px;padding:35px;box-shadow:0 8px 30px #4a365619}
+.result h1{font-size:clamp(32px,5vw,53px);letter-spacing:-.045em;margin:0 0 10px}.result p{line-height:1.5}
+.result .stats{grid-template-columns:repeat(3,1fr)}.result .tools{justify-content:flex-start;margin-top:18px}
+.error-list{display:grid;gap:6px;margin:12px 0;max-height:360px;overflow:auto}
+.error-row{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:10px;background:#f2eaf0;padding:10px 13px;border-radius:10px;font-size:15px}
+.error-row strong{color:#9d4a59}
+.note{color:var(--muted);font-size:14px;line-height:1.45}
+@media (max-width:980px){.hero{grid-template-columns:1fr;padding:28px}.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,1fr)}.result .stats{grid-template-columns:1fr}}
+@media (max-width:720px){.wrap{padding:14px 14px 22px}.hero{min-height:auto}.mode-grid{grid-template-columns:1fr}.clouds{inset:42px 10px 42px;gap:0 2%}.cloud{width:min(92%,300px)}.controls{justify-content:flex-start}.hero-actions button{width:100%}.top{align-items:flex-start}}
+
+.compact-hero{min-height:0;padding:22px 32px;grid-template-columns:1fr .45fr;gap:10px}.compact-hero h1{font-size:clamp(34px,4.2vw,60px);margin:8px 0}.compact-hero h2{font-size:27px;margin:5px 0}.compact-hero p{font-size:16px;margin:0}.compact-hero .art{height:145px}.compact-hero .hero-cloud{height:43px;width:145px;font-size:22px}.compact-hero .hc1{top:28px;left:5%}.compact-hero .hc2{top:90px;right:5%}.compact-hero .sun{width:72px;height:72px}.compact-hero .s1{font-size:30px;top:0}.mode-grid{margin-top:16px;gap:10px}.mode-card{padding:10px;gap:7px;min-width:0}.mode-card .mode-start{width:100%;min-height:62px;white-space:normal;font-size:19px;line-height:1.15;color:#fff;padding:11px 8px}.mode-card .meta{justify-content:center;font-size:13px;flex-wrap:wrap}.mode-card .menu-actions{margin:0;justify-content:center}.mode-card .menu-actions button{font-size:13px;padding:7px 10px}.clouds{display:block}.cloud-slot{position:absolute;left:0;width:var(--slotw);height:25%;pointer-events:none}.cloud-slot .cloud{pointer-events:auto;width:100%;height:54px;min-height:54px;white-space:normal;font-size:clamp(16px,2.4vw,29px);padding:4px 7px}.cloud-slot .cloud.long{font-size:clamp(12px,1.8vw,22px)}.cloud-slot .cloud.gone{pointer-events:none}.sky{min-height:530px}
+@media(max-width:980px){.compact-hero{grid-template-columns:1fr .45fr}.mode-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:720px){.compact-hero{grid-template-columns:1fr;padding:18px}.compact-hero .art{display:none}.mode-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-card .mode-start{font-size:16px;min-height:64px}.cloud-slot .cloud{font-size:15px}.cloud-slot .cloud.long{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo">☁</div><div>Ловцы облаков • местоимения</div></div>
+    <div class="top-actions">
+      <button id="homeBtn" class="small soft" hidden>На главную</button>
+      <button id="reset" class="small">Сбросить прогресс</button>
+    </div>
+  </div>
+  <section id="home" class="view">
+    <div class="hero compact-hero">
+      <div><div class="eyebrow">Местоимения и местоименные наречия</div><h1>Ловцы облаков</h1><h2>Что ловим?</h2><p>Выбери разряд. Лови нужные облачка и пропускай остальные!</p></div>
+      <div class="art" aria-hidden="true"><div class="sun"></div><div class="hero-cloud hc1">который</div><div class="hero-cloud hc2">ничей</div><div class="spark s1">✦</div></div>
+    </div>
+    <div class="mode-grid" id="modeGrid"></div><noscript>Для запуска игры включите JavaScript в браузере.</noscript>
+    <div id="startupError" class="home-note" hidden>Не удалось запустить игру. Разрешите JavaScript в браузере и обновите страницу.</div>
+    <div class="menu-actions"><button id="resume" class="primary" hidden>Продолжить незавершённый полёт</button><button id="repeatCurrent" class="gold" hidden>Повторить ошибки</button></div>
+    <p class="home-note">Вопросительные и относительные формы объединены. Слова, совпадающие у разных разрядов (например, «его», «её», «их»), принимаются в каждом подходящем режиме. Скорость регулируется во время полёта.</p>
+  </section>
+  <section id="game" class="view" hidden>
+    <div class="game-head">
+      <div>
+        <h1 id="gameTitle">Лови облачка!</h1>
+        <p id="roundText"></p>
+      </div>
+      <div class="controls">
+        <div class="pill"><label for="speed">Скорость</label><input id="speed" type="range" min="0" max="250" value="100"><span id="speedLabel">1×</span></div>
+        <button id="sound" class="small soft">Звук: вкл.</button>
+        <button id="motion" class="small soft">Движение: вкл.</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat good"><span>Поймано</span><b id="goodStat">0</b></div>
+      <div class="stat bad"><span>Ошибки</span><b id="badStat">0</b></div>
+      <div class="stat"><span>Осталось</span><b id="leftStat">0</b></div>
+    </div>
+    <div class="progress" id="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="bar"></div></div>
+    <div class="sky" id="sky">
+      <div class="sky-label" id="skyLabel">Раунд 1</div>
+      <div class="clouds" id="clouds"></div>
+      <div class="effects" id="effects"></div>
+      <div class="hills"></div>
+      <div class="overlay" id="overlay" hidden>
+        <div class="dialog">
+          <h2 id="dialogTitle"></h2>
+          <p id="dialogText"></p>
+          <div class="tools">
+            <button id="dialogCancel">Отмена</button>
+            <button id="dialogNext" class="primary">Продолжить</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="feedback">
+      <div class="message" id="message">Лови облачка!</div>
+      <div class="tools">
+        <button id="pause" class="small">Пауза</button>
+        <button id="skip" class="small">Пропустить облачка</button>
+      </div>
+    </div>
+  </section>
+  <section id="result" class="view" hidden>
+    <div class="result">
+      <h1 id="resultTitle">Полёт завершён!</h1>
+      <p id="resultText"></p>
+      <div class="stats">
+        <div class="stat good"><span>Поймано</span><b id="rGood">0</b></div>
+        <div class="stat bad"><span>Ошибки</span><b id="rWrong">0</b></div>
+        <div class="stat"><span>Пропущено</span><b id="rMiss">0</b></div>
+      </div>
+      <div class="tools">
+        <button id="retry" class="gold">Повторить ошибки</button>
+        <button id="again" class="primary">Сыграть ещё раз</button>
+        <button id="resultHome">На главную</button>
+      </div>
+      <div id="journal" hidden>
+        <h3>Журнал ошибок</h3>
+        <div class="error-list" id="errorList"></div>
+      </div>
+      <p class="note">Результаты и незавершённый полёт сохраняются в этом браузере.</p>
+    </div>
+  </section>
+</div>
+<script>
+const CATS = {"personal": {"title": "Личные", "color": "#1d8f89", "desc": "я, ты, мы, вы, он, она, оно, они и их формы", "targets": ["я", "меня", "мне", "мной", "мною", "обо мне", "ты", "тебя", "тебе", "тобой", "тобою", "о тебе", "он", "она", "оно", "его", "ему", "им", "нём", "него", "ним", "её", "ей", "нею", "ней", "неё", "мы", "нас", "нам", "нами", "о нас", "вы", "вас", "вам", "вами", "о вас", "они", "их", "ими", "о них", "них"]}, "possessive": {"title": "Притяжательные", "color": "#d4883d", "desc": "мой, твой, наш, ваш, свой, его, её, их", "targets": ["мой", "моя", "моё", "мои", "моего", "моей", "моих", "моему", "моим", "мою", "моими", "моём", "наш", "наша", "наше", "наши", "нашего", "нашей", "наших", "нашему", "нашим", "нашу", "нашими", "нашем", "твой", "твоя", "твоё", "твои", "твоего", "твоей", "твоих", "твоему", "твоим", "твою", "твоими", "твоём", "ваш", "ваша", "ваше", "ваши", "вашего", "вашей", "ваших", "вашему", "вашим", "вашу", "вашими", "вашем", "свой", "своя", "своё", "свои", "своего", "своей", "своих", "своему", "своим", "свою", "своими", "своём", "его", "её", "их"]}, "reflexive": {"title": "Возвратное", "color": "#7f5baa", "desc": "формы местоимения себя", "targets": ["себя", "себе", "собой", "собою", "о себе", "у себя", "от себя", "до себя", "для себя", "без себя", "вокруг себя", "возле себя", "около себя", "вместо себя", "из себя", "мимо себя", "после себя", "кроме себя", "к себе", "по себе", "в себя", "на себя", "за себя", "про себя", "через себя", "под себя", "с собой", "за собой", "над собой", "под собой", "перед собой", "между собой", "с собою", "в себе", "на себе", "при себе"]}, "question_relative": {"title": "Вопросительные + относительные", "color": "#1979a8", "desc": "кто, что, который, чей, сколько, где, когда и др.", "targets": ["кто", "кого", "кому", "кем", "о ком", "что", "чего", "чему", "чем", "о чём", "какой", "какая", "какое", "какие", "какого", "о какой", "каких", "какому", "каким", "какую", "какими", "о каком", "о каких", "каков", "какова", "каково", "каковы", "чей", "чья", "чьё", "чьи", "чьего", "чьей", "чьих", "чьему", "чьим", "чью", "чьими", "о чьём", "о чьей", "о чьих", "который", "которая", "которое", "которые", "которого", "которой", "которых", "которому", "которым", "которую", "которыми", "о котором", "о которой", "о которых", "сколько", "скольких", "скольким", "сколькими", "о скольких", "как", "почему", "зачем", "когда", "насколько", "где", "откуда", "куда", "отчего"]}, "indefinite": {"title": "Неопределённые", "color": "#b55688", "desc": "кто-то, кое-кто, кто-нибудь, некоторый, некий и др.", "targets": ["кое-кто", "кое-что", "некто", "нечто", "кто-то", "что-то", "кто-либо", "что-нибудь", "кое-какой", "кое-какая", "кое-какое", "кое-какие", "какой-то", "какая-то", "какое-то", "какие-то", "какой-либо", "какая-либо", "какие-либо", "какой-нибудь", "какая-нибудь", "какое-нибудь", "какие-нибудь", "кое-чей", "кое-чья", "кое-чьё", "кое-чьи", "чей-то", "чья-то", "чьё-то", "чьи-то", "чей-либо", "чья-либо", "чьё-либо", "чьи-либо", "чей-нибудь", "чья-нибудь", "чьё-нибудь", "чьи-нибудь", "некоторый", "некоторая", "некоторое", "некоторые", "некоторых", "некоторому", "некоторыми", "о некоторых", "некий", "некая", "некое", "некие", "неких", "некоему", "неким", "некими", "о неких", "кто-нибудь", "кого-нибудь", "кому-нибудь", "кем-нибудь", "о ком-нибудь", "чего-нибудь", "чему-нибудь", "чем-нибудь", "о чём-нибудь", "кого-либо", "кому-либо", "кем-либо", "о ком-либо", "сколько-то", "сколько-нибудь", "сколько-либо", "несколько", "нескольких", "нескольким", "несколькими", "о нескольких", "кое-кому", "кое-кого", "кое-кем", "кое о ком", "кое-чему", "кое-чего", "кое-чем", "кое о чём", "как-то", "как-либо", "как-нибудь", "почему-то", "зачем-либо", "когда-нибудь", "кое-где", "где-то", "откуда-то", "кое-куда", "куда-либо", "отчего-то"]}, "negative": {"title": "Отрицательные", "color": "#627c2f", "desc": "никто, ничто, никакой, ничей, некого, нечего и др.", "targets": ["никто", "ничто", "никого", "ничего", "никому", "ничему", "никем", "ничем", "ни о ком", "ни о чём", "никакой", "никакая", "никакое", "никакие", "никакого", "ни о какой", "никаких", "никакому", "никаким", "никакую", "никакими", "ни о каком", "ни о каких", "ничей", "ничья", "ничьё", "ничьи", "ничьего", "ничьей", "ничьих", "ничьему", "ничьим", "ничью", "ничьими", "ни о чьём", "ни о чьей", "ни о чьих", "некого", "нечего", "некому", "нечему", "некем", "нечем", "не о ком", "не о чём", "нисколько", "никак", "нипочему", "незачем", "никогда", "нигде", "негде", "ниоткуда", "неоткуда", "никуда", "некуда", "некогда", "низачем"]}, "demonstrative": {"title": "Указательные", "color": "#0d7c68", "desc": "тот, этот, такой, таков, столько и местоименные наречия", "targets": ["тот", "та", "то", "те", "того", "той", "тех", "тому", "тем", "ту", "теми", "о том", "о той", "о тех", "этот", "эта", "это", "эти", "этого", "этой", "этих", "этому", "этим", "эту", "этими", "об этом", "об этой", "об этих", "такой", "такая", "такое", "такие", "такого", "таких", "такому", "таким", "такую", "такими", "о таком", "о такой", "о таких", "таков", "такова", "таково", "таковы", "столько", "стольких", "стольким", "столькими", "о стольких", "так", "потому", "затем", "тогда", "настолько", "там", "оттуда", "отсюда", "туда", "сюда", "оттого"]}, "attributive": {"title": "Определительные", "color": "#6a57a5", "desc": "сам, самый, весь, всякий, каждый, иной, любой, другой", "targets": ["сам", "сама", "сами", "самого", "самой", "самому", "саму", "самими", "о самом", "самый", "самая", "самое", "самые", "самых", "самым", "самую", "о самых", "весь", "вся", "всё", "все", "всего", "всему", "всю", "всеми", "обо всём", "всякий", "всякая", "всякие", "всякого", "всякому", "всякую", "всякими", "о всяком", "всякой", "каждый", "каждая", "каждые", "каждого", "каждому", "каждую", "каждыми", "о каждом", "каждой", "иной", "иная", "иные", "иного", "иному", "иную", "иными", "об ином", "любой", "любая", "любые", "любого", "любому", "любую", "любыми", "о любом", "любых", "другой", "другая", "другие", "другого", "другому", "другую", "другими", "о другом", "других", "по-всякому", "всячески", "по-иному", "по-другому", "всегда", "иногда", "всюду", "повсюду", "отовсюду", "везде"]}};
+const MODE_KEYS=['question_relative','possessive','personal','reflexive','indefinite','negative','demonstrative','attributive'];
+const STORAGE_KEY='cloudPronounsV33';
+const cache=new Map();
+const store={getItem(k){try{return window.localStorage.getItem(k)??cache.get(k)??null}catch(e){return cache.get(k)??null}},setItem(k,v){cache.set(k,String(v));try{window.localStorage.setItem(k,String(v))}catch(e){}},removeItem(k){cache.delete(k);try{window.localStorage.removeItem(k)}catch(e){}}};
+const $ = id => document.getElementById(id);
+let view='home', state=null, settings={sound:true,motion:true,speed:1}, overlayMode='', audio=null, repeatCategory=null, repeatItems=[], locked=false, transitionTimer=null, lastFlightTime=0;
+function safeJSON(text, fallback){try{return text==null?fallback:(JSON.parse(text)??fallback)}catch(e){return fallback}}
+function shuffle(arr){const a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;}
+function chunk(arr,size){const out=[]; for(let i=0;i<arr.length;i+=size) out.push(arr.slice(i,i+size)); return out;}
+function uniq(arr){return [...new Set(arr)]}
+function save(){store.setItem(STORAGE_KEY, JSON.stringify({state, settings, repeatCategory, repeatItems}));}
+function load(){const data=safeJSON(store.getItem(STORAGE_KEY), null) || {}; state=data.state||null; settings=Object.assign(settings,data.settings||{}); repeatCategory=data.repeatCategory||null; repeatItems=data.repeatItems||[]; updateSettings(); buildMenu(); $('resume').hidden=!(state && !state.finished); $('repeatCurrent').hidden=!repeatItems.length;}
+function show(name){for(const id of ['home','game','result']) $(id).hidden = id!==name; view=name; $('homeBtn').hidden = name==='home'; if(name==='home'){buildMenu(); $('resume').hidden=!(state && !state.finished); $('repeatCurrent').hidden=!repeatItems.length;} window.scrollTo(0,0);}
+function updateSettings(){$('sound').textContent='Звук: '+(settings.sound?'вкл.':'выкл.'); $('motion').textContent='Движение: '+(settings.motion?'вкл.':'выкл.'); $('speed').value=Math.round(settings.speed*100); $('speedLabel').textContent=(settings.speed===0?'0×':settings.speed.toFixed(settings.speed<1?2:1).replace(/\.0$/,'')+'×');}
+function buildMenu(){const grid=$('modeGrid'); grid.replaceChildren(); for(const key of MODE_KEYS){const cat=CATS[key], done=safeJSON(store.getItem(STORAGE_KEY+'-done-'+key), {}); const card=document.createElement('div'); card.className='mode-card'; const start=document.createElement('button'); start.className='mode-start'; start.style.background=cat.color; start.textContent=cat.title; start.onclick=()=>startMode(key,false); const meta=document.createElement('div'); meta.className='meta'; meta.textContent=cat.targets.length+' форм'+(done.perfect?' · ✓':''); const review=document.createElement('button'); review.className='small soft'; review.textContent='Повторить ошибки'; review.hidden=!safeJSON(store.getItem(STORAGE_KEY+'-errors-'+key),[]).length; review.onclick=()=>startMode(key,true); card.append(start,meta,review); grid.append(card);}}
+function allDistractors(exceptKey){const out=new Map(), excluded=new Set(CATS[exceptKey].targets); for(const key of MODE_KEYS) if(key!==exceptKey) for(const w of CATS[key].targets) if(!excluded.has(w)&&!out.has(w)) out.set(w,{w,t:false,from:key,title:CATS[key].title}); return [...out.values()];}
+function targetItems(key, words=null){const arr = words || CATS[key].targets; return arr.map(w=>({w, t:true, from:key, title:CATS[key].title}));}
+function buildWaves(key,review=false){let targets=shuffle(review?targetItems(key,repeatItems.filter(x=>x.t).map(x=>x.w)):targetItems(key)); const pool=shuffle(allDistractors(key)), errors=review?repeatItems.filter(x=>!x.t):[]; if(review&&!targets.length&&errors.length)targets=targetItems(key,shuffle(CATS[key].targets).slice(0,Math.ceil(errors.length/5))); const waves=[];let dIndex=0,eIndex=0, count=0;for(const pack of chunk(targets,2)){count+=pack.length;const need=Math.round(count*2.5)-waves.reduce((n,w)=>n+w.filter(x=>!x.t).length,0); const ds=[];while(eIndex<errors.length&&ds.length<need){const e=errors[eIndex++];if(!ds.some(x=>x.w===e.w))ds.push(e);}while(ds.length<need){const item=pool[dIndex++%pool.length];if(!ds.some(x=>x.w===item.w))ds.push(item);}waves.push(shuffle([...pack,...ds]));}while(eIndex<errors.length){const ds=errors.slice(eIndex,eIndex+5);eIndex+=5;waves.push(shuffle([...targetItems(key,shuffle(CATS[key].targets).slice(0,2)),...ds]));}return waves;}
+function startMode(key, review=false){if(state && !state.finished && !confirm('Начать новый полёт? Текущий незавершённый полёт будет заменён.')) return; if(review){const items=safeJSON(store.getItem(STORAGE_KEY+'-errors-'+key), []); if(!items.length){alert('Для этого разряда пока нет сохранённых ошибок.'); return;} repeatItems = items; repeatCategory=key;} else {repeatCategory=key;} state={category:key, review, waves:buildWaves(key, review), index:0, found:[], wrong:[], good:0, bad:0, miss:0, errors:[], finished:false}; save(); unlockAudio(); show('game'); renderWave();}
+function resume(){if(!(state && !state.finished)) return; unlockAudio(); show('game'); renderWave();}
+function current(){return state.waves[state.index]||[]}
+function remaining(){return current().filter(x=>x.t && !state.found.includes(x.w));}
+function totalTargets(){return state.waves.reduce((sum,w)=>sum+w.filter(x=>x.t).length,0);}
+function stats(){const left=totalTargets()-state.good-state.miss; const done=state.good + state.miss; $('goodStat').textContent=`${state.good}/${totalTargets()}`; $('badStat').textContent=state.bad + state.miss; $('leftStat').textContent=left; $('skyLabel').textContent='Лови нужные облачка'; $('gameTitle').textContent=CATS[state.category].title; $('roundText').textContent=(state.review?'Повторение ошибок. ':'') + 'Поймай все формы нужного разряда. В этом режиме правильных слов: ' + totalTargets() + '.'; const p=Math.round(100 * done / Math.max(1,totalTargets())); $('bar').style.width=p+'%'; $('progress').setAttribute('aria-valuenow', p);}
+function setMessage(text, kind=''){$('message').textContent=text; $('message').className='message '+kind;}
+function renderWave(){clearTimeout(transitionTimer); transitionTimer=null; locked=false; hideOverlay(); $('effects').replaceChildren(); $('clouds').replaceChildren(); for(const [i,x] of current().entries()){const slot=document.createElement('div'); slot.className='cloud-slot'; const b=document.createElement('button'); b.type='button'; b.className='cloud'+(x.w.length>=11?' long':''); slot._flight={lane:Math.floor(i/2), col:i%2, phase:null}; slot.style.top=(Math.floor(i/2)*25)+'%'; b.textContent=x.w; b.dataset.w=x.w; b.setAttribute('aria-label',x.w); if(state.found.includes(x.w) || state.wrong.includes(x.w)){b.classList.add('gone'); b.disabled=true;} b.onclick=()=>choose(x,b); slot.append(b); $('clouds').append(slot);} parkFlights(); stats(); setMessage('Лови облачка!'); $('skip').disabled=false; if(!remaining().length) advanceSoon();}
+function record(x,type){state.errors.push({w:x.w,t:x.t,key:state.category,from:x.from,title:x.title,type}); save();}
+function choose(x,b){if(locked || view!=='game' || b.disabled || !$('overlay').hidden) return; unlockAudio(); b.disabled=true; if(x.t){state.found.push(x.w); state.good++; b.classList.add('gone'); fireworks(b); play(true); setMessage('Верно! «'+x.w+'» подходит.', 'ok');} else {state.wrong.push(x.w); state.bad++; record(x,'wrong'); cry(b); play(false); setMessage('Не подходит: «'+x.w+'» — это '+CATS[x.from].title.toLowerCase()+' местоимение/наречие.', 'err');} stats(); save(); if(!remaining().length) advanceSoon();}
+function advanceSoon(){locked=true; $('skip').disabled=true; transitionTimer=setTimeout(()=>{if(view==='game' && overlayMode==='') advance();}, 1050);}
+function advance(){clearTimeout(transitionTimer); transitionTimer=null; if(state.index + 1 >= state.waves.length){finish(); return;} state.index++; state.found=[]; state.wrong=[]; save(); renderWave();}
+function skipWave(){if(locked) return; const left=remaining(); if(!left.length){advance(); return;} showOverlay('skip','Пропустить облачка?','Осталось правильных облачков: '+left.length+'. Если продолжишь, они попадут в журнал как пропущенные.','Показать пропущенные', true);}
+function confirmSkip(){const left=remaining(); hideOverlay(); for(const x of left){state.miss++; record(x,'miss'); state.found.push(x.w); const b=[...$('clouds').querySelectorAll('.cloud')].find(el=>el.dataset.w===x.w); if(b){b.classList.add('missed'); b.disabled=true;}} stats(); save(); setMessage('Пропущенные слова: '+left.map(x=>x.w).join(', ')+'.', 'err'); locked=true; $('skip').disabled=true; showOverlay('review','Эти облачка были правильными', left.map(x=>x.w).join(' · '), 'Дальше', false);}
+function showOverlay(mode,title,txt,label,cancel){overlayMode=mode; $('dialogTitle').textContent=title; $('dialogText').textContent=txt; $('dialogNext').textContent=label; $('dialogCancel').hidden=!cancel; $('overlay').hidden=false; $('dialogNext').focus(); [...$('clouds').querySelectorAll('.cloud')].forEach(el=>el.classList.add('paused'));}
+function hideOverlay(){overlayMode=''; $('overlay').hidden=true; [...$('clouds').querySelectorAll('.cloud')].forEach(el=>el.classList.remove('paused'));}
+function finish(){state.finished=true; const targetWords=[...new Map(state.errors.map(e=>[e.w,e])).values()]; store.setItem(STORAGE_KEY+'-errors-'+state.category, JSON.stringify(targetWords)); const prevDone=safeJSON(store.getItem(STORAGE_KEY+'-done-'+state.category), {attempts:0, perfect:false, best:null}); const perfect=state.bad===0 && state.miss===0; const score={attempts:(prevDone.attempts||0)+1, perfect: prevDone.perfect || perfect, best: prevDone.best===null ? state.good : Math.max(prevDone.best, state.good)}; if(!state.review)store.setItem(STORAGE_KEY+'-done-'+state.category, JSON.stringify(score)); repeatItems = targetWords; repeatCategory=state.category; save(); show('result'); $('rGood').textContent=`${state.good}/${totalTargets()}`; $('rWrong').textContent=state.bad; $('rMiss').textContent=state.miss; $('resultTitle').textContent = perfect ? 'Небо покорено!' : 'Полёт завершён!'; $('resultText').textContent = perfect ? 'Все формы этого разряда пойманы без ошибок. Великолепно!' : 'Можно сразу повторить только трудные слова этого разряда.'; $('retry').hidden=!targetWords.length; $('journal').hidden=!state.errors.length; $('errorList').replaceChildren(); const rows=new Map(); for(const e of state.errors) if(!rows.has(e.w)) rows.set(e.w,e); for(const e of rows.values()){const row=document.createElement('div'); row.className='error-row'; const a=document.createElement('strong'); a.textContent=e.w; const b=document.createElement('span'); b.textContent = e.t ? 'Пропущено или не поймано вовремя.' : 'Лишний выбор: относится к разряду «'+CATS[e.from].title+'».'; row.append(a,b); $('errorList').append(row);}}
+function origin(b){const r=b.getBoundingClientRect(), s=$('sky').getBoundingClientRect(); return {x:r.left+r.width/2-s.left, y:r.top+r.height/2-s.top};}
+function particle(cls,x,y,props,ttl){const el=document.createElement('i'); el.className=cls; el.style.left=x+'px'; el.style.top=y+'px'; for(const [k,v] of Object.entries(props)) el.style.setProperty(k,v); $('effects').append(el); setTimeout(()=>el.remove(), ttl); return el;}
+function fireworks(b){const {x,y}=origin(b); const colors=['#fff7b0','#ffcc58','#f7838b','#a66ee0','#35d6bd','#fdfdf7','#f4a34e']; particle('ring',x,y,{},700); for(let i=0;i<32;i++){const a=i/32*Math.PI*2+Math.random()*.2, r=40+Math.random()*95; particle('particle'+(i%3===0?' star':''),x,y,{'--c':colors[i%colors.length],'--dx':Math.cos(a)*r+'px','--dy':Math.sin(a)*r+'px'},1000);} const p=particle('pop-text',x,y-4,{},900); p.textContent='✦ Верно!';}
+function cry(b){const {x,y}=origin(b), h=$('sky').clientHeight; b.classList.add('wrong'); b.style.setProperty('--fall', Math.max(40,h-y-20)+'px'); const face=document.createElement('span'); face.className='face'; face.textContent='•︵•'; b.append(face); for(let i=0;i<18;i++){const delay=i*35; setTimeout(()=>{if(view!=='game' || !b.isConnected) return; const p=origin(b); const dx=(Math.random()-.5)*70; particle('drop',p.x+(i%2?14:-14),p.y+22,{'--dx':dx+'px','--dy':Math.max(30,h-p.y-35)+'px'},900);}, delay);} setTimeout(()=>{if(b.isConnected){b.classList.add('gone'); particle('splash',x,h-30,{},600);}},950);}
+function unlockAudio(){if(!settings.sound) return; try{audio=audio || new (window.AudioContext||window.webkitAudioContext)(); if(audio.state==='suspended') audio.resume().catch(()=>{});}catch(e){}}
+function play(ok){if(!settings.sound) return; unlockAudio(); if(!audio) return; try{let t=audio.currentTime; const notes=ok?[659.25,783.99,987.77,1318.51]:[392,329.63,261.63]; notes.forEach((f,i)=>{const o=audio.createOscillator(), g=audio.createGain(); o.type=ok?'sine':'triangle'; o.frequency.setValueAtTime(f,t+i*.075); if(!ok) o.frequency.exponentialRampToValueAtTime(f*.86,t+i*.075+.17); g.gain.setValueAtTime(.001,t+i*.075); g.gain.exponentialRampToValueAtTime(ok?.10:.065,t+i*.075+.025); g.gain.exponentialRampToValueAtTime(.001,t+i*.075+.23); o.connect(g); g.connect(audio.destination); o.start(t+i*.075); o.stop(t+i*.075+.24);});}catch(e){}}
+function flightGeometry(slot){const w=$('clouds').clientWidth,sw=Math.min(280,Math.floor(w*.40));slot.style.setProperty('--slotw',sw+'px');return {w,sw,period:w+sw+20};}
+function parkFlights(){for(const slot of $('clouds').children){if(!slot._flight) continue; const b=slot.firstElementChild; if(!b || b.classList.contains('wrong')) continue; const {w,sw,period}=flightGeometry(slot); if(!w||!sw) continue; const x=w/2-sw/2+(slot._flight.col===0?-1:1)*period/4; slot._flight.phase=(x+sw+10)/period; slot.style.transform=`translateX(${x}px)`;}}
+function flightFrame(now){const dt=Math.min(.05, Math.max(0,(now-lastFlightTime)/1000)); lastFlightTime=now; if(view==='game' && settings.motion && overlayMode==='' && !document.hidden){const w=$('clouds').clientWidth; if(w){for(const slot of $('clouds').children){const f=slot._flight, b=slot.firstElementChild; if(!f || !b || b.disabled || b.classList.contains('wrong')) continue; const {sw, period}=flightGeometry(slot); if(f.phase===null) f.phase=(w*(f.col===0?.25:.75)+sw/2+10)/period; const direction=f.lane%2===0?1:-1; const speed=Math.max(34,w/15)*settings.speed; f.phase=((f.phase+direction*speed*dt/period)%1+1)%1; slot.style.transform=`translateX(${f.phase*period-sw-10}px)`;}}} requestAnimationFrame(flightFrame);}
+$('speed').addEventListener('input', ()=>{settings.speed = Number($('speed').value)/100; if(settings.speed<0.02) settings.speed=0; if(!settings.motion) settings.motion=true; updateSettings(); save();});
+window.addEventListener('resize', ()=>{if(view==='game' && !settings.motion) parkFlights();});
+$('resume').onclick=resume;
+$('repeatCurrent').onclick=()=>{if(!repeatItems.length) return; startMode(repeatCategory || MODE_KEYS[0], true);};
+$('retry').onclick=()=>startMode(state.category, true);
+$('again').onclick=()=>startMode(state.category, false);
+$('resultHome').onclick=()=>show('home');
+$('homeBtn').onclick=()=>{clearTimeout(transitionTimer);save();show('home');};
+$('sound').onclick=()=>{settings.sound=!settings.sound; updateSettings(); save(); if(settings.sound) play(true);};
+$('motion').onclick=()=>{settings.motion=!settings.motion; updateSettings(); save();};
+$('skip').onclick=skipWave;
+$('pause').onclick=()=>{if(locked) return; showOverlay('pause','Пауза','Облачка подождут тебя.','Продолжить',false);};
+$('dialogNext').onclick=()=>{const m=overlayMode; if(m==='skip') confirmSkip(); else if(m==='review'){hideOverlay(); advance();} else hideOverlay();};
+$('dialogCancel').onclick=hideOverlay;
+$('reset').onclick=()=>{if(!confirm('Сбросить сохранённый полёт и журнал ошибок?'))return;clearTimeout(transitionTimer);for(const key of MODE_KEYS){store.removeItem(STORAGE_KEY+'-done-'+key);store.removeItem(STORAGE_KEY+'-errors-'+key);}store.removeItem(STORAGE_KEY);state=null;repeatItems=[];repeatCategory=null;save();show('home');};
+document.addEventListener('keydown', e=>{if(e.key==='Escape' && view==='game'){if(overlayMode==='pause'||overlayMode==='skip') hideOverlay(); else if(!locked && overlayMode==='') $('pause').click();}});
+function migrate(){if(store.getItem(STORAGE_KEY))return;const old='cloudPronounsV32',prev=safeJSON(store.getItem(old),{});const clean=(key,items)=>items.filter(e=>e&&typeof e.w==='string'&&(e.t?CATS[key].targets.includes(e.w):allDistractors(key).some(x=>x.w===e.w)));for(const key of MODE_KEYS){const errors=clean(key,safeJSON(store.getItem(old+'-errors-'+key),[]));if(errors.length)store.setItem(STORAGE_KEY+'-errors-'+key,JSON.stringify(errors));const done=store.getItem(old+'-done-'+key);if(done&& !['negative','indefinite','attributive'].includes(key))store.setItem(STORAGE_KEY+'-done-'+key,done);}const key=prev.repeatCategory;store.setItem(STORAGE_KEY,JSON.stringify({state:null,settings:prev.settings||{},repeatCategory:MODE_KEYS.includes(key)?key:null,repeatItems:MODE_KEYS.includes(key)?clean(key,prev.repeatItems||[]):[]}));}
+try{migrate();buildMenu();load();show('home');requestAnimationFrame(flightFrame);}catch(e){$('startupError').hidden=false;console.error(e);}
+</script>
+</body>
+</html>
